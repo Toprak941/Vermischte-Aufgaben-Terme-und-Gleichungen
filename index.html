@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vermischte Aufgaben – Interaktives Arbeitsblatt Klasse 7</title>
+  <style>
+    :root{
+      --bg:#f7f7fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--accent:#2563eb;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;--line:#e5e7eb;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    header{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:white;padding:28px 18px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+    header .wrap{max-width:1050px;margin:0 auto} h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.7rem)} h2{margin:0 0 14px;font-size:1.25rem} h3{margin:0 0 10px;font-size:1.05rem}
+    .subtitle{opacity:.92;font-size:1.05rem}.wrap{max-width:1050px;margin:0 auto;padding:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+    button{border:0;border-radius:14px;padding:11px 14px;font-weight:700;background:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.2);cursor:pointer;touch-action:manipulation}button.secondary{background:#111827}button.light{background:#e0e7ff;color:#1e3a8a;box-shadow:none}button:active{transform:translateY(1px)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+    .meta{color:var(--muted);font-size:.95rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.task{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fcfcff}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:7px 0}
+    input,textarea,select{font:inherit;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px;background:white;min-height:42px}input.small{width:86px}input.medium{width:140px}textarea{width:100%;min-height:90px;resize:vertical}.feedback{font-weight:700;margin-left:4px}.ok{color:var(--ok)}.bad{color:var(--bad)}.hint{background:#fff7ed;border-left:5px solid var(--warn);padding:10px 12px;border-radius:12px;color:#7c2d12;margin:10px 0}.score{font-size:1.1rem;font-weight:800}.pill{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 9px;font-size:.84rem;margin-right:6px}
+    .match-area{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bank,.drops{display:flex;flex-direction:column;gap:8px}.chip{padding:10px 12px;background:#dbeafe;border:1px solid #93c5fd;border-radius:14px;font-weight:700;cursor:grab}.drop{min-height:48px;padding:8px;border:2px dashed #cbd5e1;border-radius:14px;background:#f8fafc}.drop.filled{border-style:solid;background:#eff6ff}.drop-label{font-size:.9rem;color:var(--muted);margin-bottom:5px}.print-note{display:none}.equation{font-family:"SFMono-Regular",Consolas,monospace;background:#f3f4f6;border-radius:10px;padding:2px 6px}.mini{font-size:.9rem;color:var(--muted)}
+    details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:#1d4ed8}
+    @media(max-width:650px){.match-area{grid-template-columns:1fr}.toolbar{position:sticky;bottom:8px;background:rgba(247,247,251,.92);padding:8px;border-radius:18px;backdrop-filter:blur(8px);z-index:2}}
+    @media print{button,.toolbar,.feedback,details{display:none!important}body{background:white}.card{break-inside:avoid;box-shadow:none}.print-note{display:block}.drop{border:1px solid #999}.chip{border:1px solid #999;background:white}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><h1>Vermischte Aufgaben</h1><div class="subtitle">Interaktives Arbeitsblatt – Mathematik Klasse 7: Terme, Gleichungen und Sachaufgaben</div></div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <button onclick="checkAll()">Alles prüfen</button>
+    <button class="light" onclick="showHints()">Tipps anzeigen</button>
+    <button class="secondary" onclick="resetAll()">Neu starten</button>
+    <button class="light" onclick="window.print()">Drucken / PDF</button>
+    <span class="score" id="score">Punkte: 0 / 0</span>
+  </div>
+  <p class="print-note">Hinweis: In der gedruckten Version werden interaktive Rückmeldungen ausgeblendet.</p>
+
+  <section class="card" data-section>
+    <h2>1. Terme einsetzen</h2>
+    <p class="meta">Berechne für <strong>a = 4</strong>, <strong>b = 9</strong> und <strong>c = 5</strong>.</p>
+    <div class="grid">
+      <div class="task">a) <span class="equation">a + 11</span> = <input class="small" data-answer="15"><span class="feedback"></span></div>
+      <div class="task">b) <span class="equation">2 · b + 7</span> = <input class="small" data-answer="25"><span class="feedback"></span></div>
+      <div class="task">c) <span class="equation">6 · (c − 1)</span> = <input class="small" data-answer="24"><span class="feedback"></span></div>
+      <div class="task">d) <span class="equation">3 · a + b</span> = <input class="small" data-answer="21"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>2. Sachaufgabe: Schwimmbad</h2>
+    <p>Eine Schwimmbadkarte kostet einmalig <strong>18 €</strong>. Jeder Besuch kostet zusätzlich <strong>4 €</strong>.</p>
+    <div class="task">a) Term für <em>x</em> Besuche: <input class="medium" placeholder="z. B. 3x+2" data-answer="18+4x|4x+18|18 + 4x|4x + 18"><span class="feedback"></span></div>
+    <div class="grid">
+      <div class="task">b) Kosten für 5 Besuche: <input class="small" data-answer="38"> €<span class="feedback"></span></div>
+      <div class="task">c) Kosten für 11 Besuche: <input class="small" data-answer="62"> €<span class="feedback"></span></div>
+      <div class="task">d) Kosten für 20 Besuche: <input class="small" data-answer="98"> €<span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>3. Gleichungen lösen</h2>
+    <p class="meta">Trage nur die Lösung der Variablen ein.</p>
+    <div class="grid">
+      <div class="task"><span class="equation">4x + 6 = 30</span> → x = <input class="small" data-answer="6"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">3(y − 2) = 21</span> → y = <input class="small" data-answer="9"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">(z + 8) : 4 = 5</span> → z = <input class="small" data-answer="12"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">7a − 5 = 37</span> → a = <input class="small" data-answer="6"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">2b + 13 = 31</span> → b = <input class="small" data-answer="9"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">5(c + 3) = 40</span> → c = <input class="small" data-answer="5"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>4. Text in Gleichung übersetzen</h2>
+    <p>Wähle die passende Gleichung und löse sie.</p>
+    <div class="grid">
+      <div class="task">a) Das Fünffache einer Zahl vermindert um 4 ergibt 41.<br>
+        <select data-answer="5x-4=41"><option value="">Gleichung wählen</option><option>5x-4=41</option><option>5x+4=41</option><option>x/5-4=41</option></select>
+        x = <input class="small" data-answer="9"><span class="feedback"></span></div>
+      <div class="task">b) Eine Zahl geteilt durch 6 plus 3 ergibt 11.<br>
+        <select data-answer="x/6+3=11"><option value="">Gleichung wählen</option><option>6x+3=11</option><option>x/6+3=11</option><option>x/(6+3)=11</option></select>
+        x = <input class="small" data-answer="48"><span class="feedback"></span></div>
+      <div class="task">c) Die Summe aus dem Dreifachen einer Zahl und 10 ist 34.<br>
+        <select data-answer="3x+10=34"><option value="">Gleichung wählen</option><option>3x+10=34</option><option>3(x+10)=34</option><option>x+30=34</option></select>
+        x = <input class="small" data-answer="8"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>5. Terme vereinfachen</h2>
+    <p class="meta">Schreibe ohne Leerzeichen ist nicht nötig. Beispiele: <span class="equation">4x+7</span>, <span class="equation">12y-5</span>.</p>
+    <div class="grid">
+      <div class="task">a) <span class="equation">12x + 5 − 4x + 9 − x</span><br>= <input class="medium" data-answer="7x+14|14+7x"><span class="feedback"></span></div>
+      <div class="task">b) <span class="equation">20y − 8 + 3y − 11 − 6y</span><br>= <input class="medium" data-answer="17y-19"><span class="feedback"></span></div>
+      <div class="task">c) <span class="equation">15a + 7 − 9a + 2a − 13</span><br>= <input class="medium" data-answer="8a-6"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>6. Zuordnen: Gleichung und Lösung</h2>
+    <p class="meta">Ziehe die Lösung zur passenden Gleichung. Auf dem iPad kannst du eine Lösung antippen und dann ein Feld antippen.</p>
+    <div class="match-area">
+      <div class="bank" id="bank">
+        <div class="chip" draggable="true" data-value="x=7">x = 7</div>
+        <div class="chip" draggable="true" data-value="y=10">y = 10</div>
+        <div class="chip" draggable="true" data-value="z=4">z = 4</div>
+        <div class="chip" draggable="true" data-value="a=12">a = 12</div>
+      </div>
+      <div class="drops">
+        <div><div class="drop-label"><span class="equation">2x + 5 = 19</span></div><div class="drop" data-answer="x=7"></div></div>
+        <div><div class="drop-label"><span class="equation">y − 6 = 4</span></div><div class="drop" data-answer="y=10"></div></div>
+        <div><div class="drop-label"><span class="equation">3z + 8 = 20</span></div><div class="drop" data-answer="z=4"></div></div>
+        <div><div class="drop-label"><span class="equation">a : 3 + 1 = 5</span></div><div class="drop" data-answer="a=12"></div></div>
+      </div>
+    </div>
+    <div class="feedback" id="matchFeedback"></div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>7. Ordnen, zusammenfassen und lösen</h2>
+    <div class="grid">
+      <div class="task"><span class="equation">8x − 3 − 5x + 12 = 24</span><br>x = <input class="small" data-answer="5"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">30 − 4y − 10 + 6y = 28</span><br>y = <input class="small" data-answer="4"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">11z + 7 − 4z − 14 = 35</span><br>z = <input class="small" data-answer="6"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>8. Gleichungen mit Variablen auf beiden Seiten</h2>
+    <p class="meta">Löse. Zusatz: Prüfe eine Aufgabe durch Einsetzen im Kopf.</p>
+    <div class="grid">
+      <div class="task"><span class="equation">6x + 8 = 2x + 32</span><br>x = <input class="small" data-answer="6"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">9y − 5 = 4y + 30</span><br>y = <input class="small" data-answer="7"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">12z + 4 = 7z + 39</span><br>z = <input class="small" data-answer="7"><span class="feedback"></span></div>
+      <div class="task"><span class="equation">5a + 21 = 8a − 3</span><br>a = <input class="small" data-answer="8"><span class="feedback"></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-section>
+    <h2>9. Zahlenrätsel erfinden</h2>
+    <p>Erfinde ein eigenes Zahlenrätsel, dessen Lösung die Zahl <strong>6</strong> ist.</p>
+    <label>Text des Zahlenrätsels:<textarea id="riddleText" placeholder="Beispiel: Wenn man ..."></textarea></label>
+    <label>Dazugehörige Gleichung:<input style="width:100%;margin-top:6px" id="riddleEq" placeholder="z. B. 4x + 2 = 26"></label>
+    <p class="mini">Diese Aufgabe wird nicht automatisch bewertet. Vergleicht eure Rätsel zu zweit.</p>
+  </section>
+
+  <section class="card" data-section>
+    <h2>10. Abschluss-Sachaufgabe: Klassenfahrt</h2>
+    <p>Eine Klasse bucht einen Bus. Die Buchungsgebühr beträgt <strong>120 €</strong>. Insgesamt kostet die Fahrt <strong>600 €</strong>. Es fahren <strong>24</strong> Schülerinnen und Schüler mit.</p>
+    <div class="task">a) Gleichung für den Preis <em>p</em> pro Person: <input class="medium" data-answer="120+24p=600|24p+120=600|120 + 24p = 600|24p + 120 = 600"><span class="feedback"></span></div>
+    <div class="task">b) Preis pro Person: <input class="small" data-answer="20"> €<span class="feedback"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Tipps</h2>
+    <div id="hints" style="display:none">
+      <p class="hint"><strong>Terme einsetzen:</strong> Ersetze die Variable zuerst durch die gegebene Zahl. Rechne Punkt vor Strich.</p>
+      <p class="hint"><strong>Gleichungen lösen:</strong> Mache auf beiden Seiten immer dieselbe Umformung.</p>
+      <p class="hint"><strong>Zusammenfassen:</strong> Sammle zuerst gleiche Variablen, dann reine Zahlen.</p>
+      <p class="hint"><strong>Sachaufgaben:</strong> Einmalige Kosten sind feste Zahlen. Wiederholte Kosten werden mit der Variable multipliziert.</p>
+    </div>
+  </section>
+</main>
+<script>
+  const norm = s => (s || '').toString().toLowerCase().replace(/\s+/g,'').replace(/·/g,'*').replace(/:/g,'/');
+  function isCorrect(el){
+    const ans = (el.dataset.answer || '').split('|').map(norm);
+    let val = el.tagName === 'SELECT' ? el.value : el.value;
+    val = norm(val);
+    return ans.includes(val);
+  }
+  function mark(el){
+    const fb = el.parentElement.querySelector('.feedback');
+    if(!fb) return false;
+    if(!el.value){fb.textContent=''; fb.className='feedback'; return false;}
+    const ok = isCorrect(el);
+    fb.textContent = ok ? ' ✓' : ' ✗';
+    fb.className = 'feedback ' + (ok ? 'ok':'bad');
+    return ok;
+  }
+  function checkAll(){
+    let total=0, good=0;
+    document.querySelectorAll('input[data-answer], select[data-answer]').forEach(el=>{ total++; if(mark(el)) good++; });
+    let matchTotal=0, matchGood=0;
+    document.querySelectorAll('.drop[data-answer]').forEach(drop=>{
+      matchTotal++;
+      const chip = drop.querySelector('.chip');
+      const ok = chip && chip.dataset.value === drop.dataset.answer;
+      drop.style.borderColor = chip ? (ok ? 'var(--ok)' : 'var(--bad)') : '#cbd5e1';
+      if(ok) matchGood++;
+    });
+    total += matchTotal; good += matchGood;
+    document.getElementById('matchFeedback').textContent = matchGood === matchTotal ? 'Zuordnung: alles richtig ✓' : `Zuordnung: ${matchGood} von ${matchTotal} richtig`;
+    document.getElementById('matchFeedback').className = 'feedback ' + (matchGood === matchTotal ? 'ok' : 'bad');
+    document.getElementById('score').textContent = `Punkte: ${good} / ${total}`;
+  }
+  function resetAll(){
+    document.querySelectorAll('input, textarea').forEach(el=>el.value='');
+    document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+    document.querySelectorAll('.feedback').forEach(el=>{el.textContent='';el.className='feedback'});
+    document.querySelectorAll('.drop').forEach(drop=>{drop.innerHTML='';drop.classList.remove('filled');drop.style.borderColor='#cbd5e1';});
+    const bank=document.getElementById('bank');
+    ['x = 7','y = 10','z = 4','a = 12'].forEach(t=>{const d=document.createElement('div');d.className='chip';d.draggable=true;d.dataset.value=t.replace(/\s/g,'');d.textContent=t;bank.appendChild(d);attachChip(d);});
+    document.getElementById('score').textContent='Punkte: 0 / 0';
+  }
+  function showHints(){ const h=document.getElementById('hints'); h.style.display = h.style.display==='none' ? 'block':'none'; }
+  let selectedChip=null;
+  function attachChip(chip){
+    chip.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',chip.dataset.value); window.dragged=chip;});
+    chip.addEventListener('click',()=>{ if(selectedChip) selectedChip.style.outline=''; selectedChip=chip; chip.style.outline='3px solid #f59e0b'; });
+  }
+  document.querySelectorAll('.chip').forEach(attachChip);
+  document.querySelectorAll('.drop').forEach(drop=>{
+    drop.addEventListener('dragover',e=>e.preventDefault());
+    drop.addEventListener('drop',e=>{e.preventDefault(); if(window.dragged){ if(drop.firstChild) document.getElementById('bank').appendChild(drop.firstChild); drop.appendChild(window.dragged); drop.classList.add('filled'); window.dragged=null; }});
+    drop.addEventListener('click',()=>{ if(selectedChip){ if(drop.firstChild) document.getElementById('bank').appendChild(drop.firstChild); drop.appendChild(selectedChip); drop.classList.add('filled'); selectedChip.style.outline=''; selectedChip=null; }});
+  });
+  document.querySelectorAll('input[data-answer], select[data-answer]').forEach(el=>el.addEventListener('change',()=>mark(el)));
+</script>
+</body>
+</html>
